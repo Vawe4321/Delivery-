@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner Dashboard</title>
+    <link rel="stylesheet" href="delivery-dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span class="time">10:07 G</span>
+            </div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-three-quarters"></i>
+                <span class="battery">65%</span>
+            </div>
+        </div>
+
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-top">
+                <div class="toggle-container">
+                    <button class="toggle-btn offline" id="statusToggle">
+                        <div class="toggle-circle"></div>
+                        <span class="toggle-text">Offline</span>
+                    </button>
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-paw"></i>
+                    <i class="fas fa-comment"></i>
+                    <i class="fas fa-headset"></i>
+                </div>
+            </div>
+            <h1 class="greeting">Good Morning Naga Sai Akula!</h1>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Unlock Benefits Card -->
+            <div class="card unlock-card">
+                <div class="card-content">
+                    <div class="card-text">
+                        <p>Unlock benefits by</p>
+                        <h3>delivering 5th order</h3>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="goOnline()">
+                    Go online and deliver order
+                </button>
+            </div>
+
+            <!-- App Update Card -->
+            <div class="card update-card">
+                <div class="card-content">
+                    <div class="card-text">
+                        <p>A new App update is available</p>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="updateApp()">
+                    Update now <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- New Offers Card -->
+            <div class="card offers-card">
+                <div class="card-content">
+                    <div class="offer-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="card-text">
+                        <h3>New offers added</h3>
+                        <p>for 5th Aug</p>
+                    </div>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <!-- My Progress Section -->
+            <div class="card progress-card">
+                <h2 class="section-title">My Progress</h2>
+                
+                <!-- Tab Container -->
+                <div class="tab-container">
+                    <button class="tab active" onclick="switchTab('today')">Today</button>
+                    <button class="tab" onclick="switchTab('week')">This Week</button>
+                </div>
+
+                <!-- Stats Container -->
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-value">₹0</div>
+                        <div class="stat-label">Earnings</div>
+                        <i class="fas fa-rupee-sign stat-icon"></i>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value">0:00 hrs</div>
+                        <div class="stat-label">Login hours</div>
+                        <i class="fas fa-clock stat-icon"></i>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Orders</div>
+                        <i class="fas fa-shopping-bag stat-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Daily Incentive Card -->
+                <div class="incentive-card">
+                    <div class="incentive-header">
+                        <h4>Daily Incentive (1 of 2) Today</h4>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <p class="incentive-text">Deliver 18 more orders to get ₹210 Incentive</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                        <div class="progress-marker" style="left: 0%">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="progress-marker" style="left: 18%">
+                            <i class="fas fa-rupee-sign"></i>
+                            <span class="marker-amount">₹210</span>
+                        </div>
+                        <div class="progress-marker" style="left: 24%">
+                            <i class="fas fa-rupee-sign"></i>
+                            <span class="marker-amount">₹275</span>
+                        </div>
+                    </div>
+                    <p class="progress-text">Trips Count: 0</p>
+                </div>
+
+                <!-- Daily Minimum Guarantee Card -->
+                <div class="incentive-card">
+                    <div class="incentive-header">
+                        <h4>Daily Minimum Guarantee (1 of 2) Today</h4>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <p class="incentive-text">Check conditions here</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                        <div class="progress-marker" style="left: 0%">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="progress-marker" style="left: 4%">
+                            <i class="fas fa-rupee-sign"></i>
+                            <span class="marker-amount">₹450</span>
+                        </div>
+                    </div>
+                    <p class="progress-text">Login Time (In mins): 0</p>
+                </div>
+
+                <!-- View All Incentives Link -->
+                <div class="view-all-link">
+                    <a href="#" onclick="viewAllIncentives()">View all incentives <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Special Benefits Card -->
+            <div class="card special-benefits-card">
+                <div class="card-content">
+                    <div class="card-text">
+                        <h3>Special Benefits <span class="new-badge">NEW</span></h3>
+                        <p>Loans, Early payouts, and more</p>
+                    </div>
+                    <div class="benefits-icons">
+                        <i class="fas fa-gift"></i>
+                        <i class="fas fa-money-bill-wave"></i>
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                </div>
+                <i class="fas fa-arrow-right"></i>
+            </div>
+
+            <!-- Earn Extra Bonus Card -->
+            <div class="card bonus-card">
+                <div class="card-content">
+                    <div class="card-text">
+                        <h3>Earn Extra Bonus!</h3>
+                        <p>Get your friends to work with you!</p>
+                    </div>
+                    <div class="bonus-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                </div>
+                <button class="btn-secondary" onclick="referFriend()">
+                    Refer Now <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Message Centre Section -->
+            <div class="message-centre">
+                <h3 class="section-divider">MESSAGE CENTRE <i class="fas fa-arrow-right"></i></h3>
+                <div class="card message-card">
+                    <div class="card-content">
+                        <div class="card-text">
+                            <h3>The Delivery Way (Greet, Thank and Apologize)</h3>
+                        </div>
+                        <div class="message-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                    </div>
+                    <a href="#" class="view-link">View ></a>
+                </div>
+            </div>
+
+            <!-- Carousel Section -->
+            <div class="carousel-container">
+                <div class="carousel" id="carousel">
+                    <!-- Referral Bonus Card -->
+                    <div class="carousel-card referral-card">
+                        <div class="carousel-content">
+                            <div class="carousel-left">
+                                <div class="carousel-logo">DP</div>
+                                <div class="carousel-text">
+                                    <p class="carousel-subtitle">EARN UP TO</p>
+                                    <h2 class="carousel-title">₹5,500</h2>
+                                    <p class="carousel-subtitle">REFERRAL BONUS</p>
+                                    <p class="carousel-description">START EARNING IN 3 DAYS</p>
+                                </div>
+                            </div>
+                            <div class="carousel-right">
+                                <div class="delivery-partner-illustration">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-carousel" onclick="clickToRefer()">CLICK TO REFER</button>
+                        <p class="disclaimer">*BONUS AMOUNT & CRITERIA WILL VARY AS PER YOUR ZONE/POD</p>
+                    </div>
+
+                    <!-- Monsoon Card -->
+                    <div class="carousel-card monsoon-card">
+                        <div class="carousel-content">
+                            <div class="carousel-left">
+                                <div class="carousel-logo">DP</div>
+                                <div class="carousel-text">
+                                    <h2 class="carousel-title">Get Ready for Monsoon!</h2>
+                                    <p class="carousel-description">Get Raincoats, T-shirts & Bags at discounted prices.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-right">
+                                <div class="delivery-partner-illustration">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-carousel" onclick="goToStore()">Go to Delivery Store</button>
+                    </div>
+                </div>
+                
+                <!-- Carousel Dots -->
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                </div>
+            </div>
+
+            <!-- Order Now Section -->
+            <div class="order-now-section">
+                <h3>Order Now and get FREE Delivery</h3>
+                <button class="btn-primary" onclick="goToStore()">
+                    Go to Delivery Store <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchNav('home')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="switchNav('earnings')">
+                <i class="fas fa-wallet"></i>
+                <span>Earnings</span>
+            </div>
+            <div class="nav-item" onclick="switchNav('shifts')">
+                <i class="fas fa-calendar"></i>
+                <span>My Shifts</span>
+            </div>
+            <div class="nav-item" onclick="switchNav('notifications')">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+            </div>
+            <div class="nav-item" onclick="switchNav('more')">
+                <i class="fas fa-ellipsis-h"></i>
+                <span>More</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="delivery-dashboard.js"></script>
+</body>
+</html> 

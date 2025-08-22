@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .btn {
+            background: #f39c12;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn:hover {
+            background: #e67e22;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dashboard Test</h1>
+    <div class="test-card">
+        <h2>Test Card</h2>
+        <p>This is a test to see if the basic styling works.</p>
+        <button class="btn" onclick="testFunction()">Test Button</button>
+    </div>
+    
+    <div class="test-card">
+        <h2>Online/Offline Toggle</h2>
+        <button class="btn" id="toggleBtn" onclick="toggleStatus()">Offline</button>
+        <p id="status">Current status: Offline</p>
+    </div>
+
+    <script>
+        let isOnline = false;
+        
+        function testFunction() {
+            alert('Button clicked! Basic functionality works.');
+        }
+        
+        function toggleStatus() {
+            isOnline = !isOnline;
+            const btn = document.getElementById('toggleBtn');
+            const status = document.getElementById('status');
+            
+            if (isOnline) {
+                btn.textContent = 'Online';
+                btn.style.background = '#27ae60';
+                status.textContent = 'Current status: Online';
+            } else {
+                btn.textContent = 'Offline';
+                btn.style.background = '#f39c12';
+                status.textContent = 'Current status: Offline';
+            }
+        }
+    </script>
+</body>
+</html> 

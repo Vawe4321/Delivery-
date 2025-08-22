@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 425px;
+            margin: 0 auto;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background-color: #000;
+            color: white;
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-right i {
+            font-size: 16px;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 16px;
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .toggle-btn {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.online {
+            background-color: #27ae60;
+            border-color: #27ae60;
+        }
+
+        .toggle-circle {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: white;
+            margin-right: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-btn.online .toggle-circle {
+            background-color: #27ae60;
+        }
+
+        .toggle-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .greeting {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 16px;
+            padding-bottom: 100px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            elevation: 4;
+        }
+
+        .card-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-text {
+            flex: 1;
+        }
+
+        .card-text p {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .card-text h3 {
+            margin: 4px 0 0 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .card-icon {
+            margin-left: 12px;
+        }
+
+        .card-icon i {
+            font-size: 24px;
+            color: white;
+        }
+
+        /* Specific Card Styles */
+        .unlock-card {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+        }
+
+        .unlock-card .card-text p,
+        .unlock-card .card-text h3 {
+            color: white;
+        }
+
+        .update-card {
+            background-color: #ecf0f1;
+        }
+
+        .offers-card {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+        }
+
+        .offers-card .card-text h3,
+        .offers-card .card-text p {
+            color: white;
+        }
+
+        .offer-icon {
+            background-color: #f39c12;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+
+        .offer-icon i {
+            color: white;
+            font-size: 20px;
+        }
+
+        /* Progress Section */
+        .progress-card {
+            background: white;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 16px;
+        }
+
+        .tab-container {
+            display: flex;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 8px 16px;
+            border: none;
+            background: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background-color: #333;
+            color: white;
+        }
+
+        .stats-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            font-size: 16px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 40px;
+            background-color: #ddd;
+            margin: 0 16px;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: #e67e22;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 425px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 0;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+            color: #666;
+        }
+
+        .nav-item span {
+            font-size: 10px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .nav-item.active i,
+        .nav-item.active span {
+            color: #f39c12;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            z-index: 1000;
+            max-width: 90%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: none;
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .notification button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Hover Effects */
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span class="time">10:07 G</span>
+            </div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-three-quarters"></i>
+                <span class="battery">65%</span>
+            </div>
+        </div>
+
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-top">
+                <div class="toggle-container">
+                    <button class="toggle-btn offline" id="statusToggle">
+                        <div class="toggle-circle"></div>
+                        <span class="toggle-text">Offline</span>
+                    </button>
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-paw"></i>
+                    <i class="fas fa-comment"></i>
+                    <i class="fas fa-headset"></i>
+                </div>
+            </div>
+            <h1 class="greeting">Good Morning Naga Sai Akula!</h1>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Unlock Benefits Card -->
+            <div class="card unlock-card">
+                <div class="card-content">
+                    <div class="card-text">
+                        <p>Unlock benefits by</p>
+                        <h3>delivering 5th order</h3>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="goOnline()">
+                    Go online and deliver order
+                </button>
+            </div>
+
+            <!-- App Update Card -->
+            <div class="card update-card">
+                <div class="card-content">
+                    <div class="card-text">
+                        <p>A new App update is available</p>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="updateApp()">
+                    Update now <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- New Offers Card -->
+            <div class="card offers-card">
+                <div class="card-content">
+                    <div class="offer-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="card-text">
+                        <h3>New offers added</h3>
+                        <p>for 5th Aug</p>
+                    </div>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <!-- My Progress Section -->
+            <div class="card progress-card">
+                <h2 class="section-title">My Progress</h2>
+                
+                <!-- Tab Container -->
+                <div class="tab-container">
+                    <button class="tab active" onclick="switchTab('today')">Today</button>
+                    <button class="tab" onclick="switchTab('week')">This Week</button>
+                </div>
+
+                <!-- Stats Container -->
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-value">₹0</div>
+                        <div class="stat-label">Earnings</div>
+                        <i class="fas fa-rupee-sign stat-icon"></i>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value">0:00 hrs</div>
+                        <div class="stat-label">Login hours</div>
+                        <i class="fas fa-clock stat-icon"></i>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Orders</div>
+                        <i class="fas fa-shopping-bag stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchNav('home')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="switchNav('earnings')">
+                <i class="fas fa-wallet"></i>
+                <span>Earnings</span>
+            </div>
+            <div class="nav-item" onclick="switchNav('shifts')">
+                <i class="fas fa-calendar"></i>
+                <span>My Shifts</span>
+            </div>
+            <div class="nav-item" onclick="switchNav('notifications')">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+            </div>
+            <div class="nav-item" onclick="switchNav('more')">
+                <i class="fas fa-ellipsis-h"></i>
+                <span>More</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <i class="fas fa-info-circle"></i>
+            <span id="notificationText"></span>
+            <button onclick="hideNotification()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let isOnline = false;
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dashboard loaded successfully!');
+        });
+
+        // Toggle online/offline status
+        function toggleOnlineStatus() {
+            isOnline = !isOnline;
+            updateOnlineStatus(isOnline);
+            
+            if (isOnline) {
+                showNotification('You are now online! Start receiving orders.');
+                // Simulate order after 3 seconds
+                setTimeout(() => {
+                    showNotification('New order available! Bengaluru Bhavan - ₹20');
+                }, 3000);
+            } else {
+                showNotification('You are now offline.');
+            }
+        }
+
+        // Update online status UI
+        function updateOnlineStatus(online) {
+            const toggleBtn = document.getElementById('statusToggle');
+            const toggleText = toggleBtn.querySelector('.toggle-text');
+            const toggleCircle = toggleBtn.querySelector('.toggle-circle');
+            
+            if (online) {
+                toggleBtn.classList.remove('offline');
+                toggleBtn.classList.add('online');
+                toggleText.textContent = 'Online';
+                toggleCircle.style.backgroundColor = '#27ae60';
+            } else {
+                toggleBtn.classList.remove('online');
+                toggleBtn.classList.add('offline');
+                toggleText.textContent = 'Offline';
+                toggleCircle.style.backgroundColor = 'white';
+            }
+        }
+
+        // Switch between Today and This Week tabs
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            
+            // Update active tab
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update stats based on selected tab
+            updateStats(tab);
+        }
+
+        // Update statistics based on selected tab
+        function updateStats(tab) {
+            const earningsEl = document.querySelector('.stat-item:nth-child(1) .stat-value');
+            const hoursEl = document.querySelector('.stat-item:nth-child(2) .stat-value');
+            const ordersEl = document.querySelector('.stat-item:nth-child(3) .stat-value');
+            
+            if (tab === 'today') {
+                earningsEl.textContent = '₹0';
+                hoursEl.textContent = '0:00 hrs';
+                ordersEl.textContent = '0';
+            } else {
+                earningsEl.textContent = '₹1,250';
+                hoursEl.textContent = '12:30 hrs';
+                ordersEl.textContent = '15';
+            }
+        }
+
+        // Go online function
+        function goOnline() {
+            if (!isOnline) {
+                toggleOnlineStatus();
+            }
+            showNotification('Looking for orders in your area...');
+        }
+
+        // Update app function
+        function updateApp() {
+            showNotification('Checking for updates...');
+            setTimeout(() => {
+                showNotification('App is up to date!');
+            }, 2000);
+        }
+
+        // Switch navigation
+        function switchNav(nav) {
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            // Remove active class from all nav items
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Add active class to clicked nav item
+            event.currentTarget.classList.add('active');
+            
+            // Show notification for navigation
+            showNotification(`Navigating to ${nav}...`);
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.style.display = 'block';
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                hideNotification();
+            }, 3000);
+        }
+
+        // Hide notification
+        function hideNotification() {
+            const notification = document.getElementById('notification');
+            notification.style.display = 'none';
+        }
+
+        // Add event listener for status toggle
+        document.getElementById('statusToggle').addEventListener('click', toggleOnlineStatus);
+
+        // Add hover effects for cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+            });
+        });
+
+        // Add click effects for buttons
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // Add navigation click effects
+        document.querySelectorAll('.nav-item').forEach(navItem => {
+            navItem.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        console.log('JavaScript loaded successfully!');
+    </script>
+</body>
+</html> 
